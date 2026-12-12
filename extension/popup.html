@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anyway</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body class="popup">
+  <header><img alt="" src="icon.svg" width="28" height="28"><strong>Anyway</strong>
+    <label class="right"><input id="enabled" type="checkbox"> On</label>
+  </header>
+  <main>
+    <p class="big" id="count" aria-live="polite">Checking this tab…</p>
+    <p id="domain"></p>
+    <label class="row"><input id="site" type="checkbox" disabled> Leave this site alone</label>
+    <label class="row">Jokes
+      <select id="chance" class="right">
+        <option value="0">Off</option>
+        <option value="33">About 1 in 3</option>
+        <option value="50">About half</option>
+        <option value="100">Whenever possible</option>
+      </select>
+    </label>
+    <p class="hint">Some jokes contain profanity. Turning Anyway off restores the original text.</p>
+    <button class="primary" id="edit">Edit phrases and preview changes</button>
+  </main>
+</body>
+</html>

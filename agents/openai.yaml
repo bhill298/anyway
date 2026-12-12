@@ -1,0 +1,3 @@
+interface:
+  display_name: "Anyway"
+  short_description: "Check a draft for stock AI phrasing before sending"

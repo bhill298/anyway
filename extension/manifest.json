@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Anyway",
+  "description": "Rephrases stock wording as you read web pages. Optional jokes can include profanity. All edits stay in your browser.",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{24a722ea-871e-4e8e-afc6-8b97fcc7eebc}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "background": { "scripts": ["background.js"] },
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "action": {
+    "default_title": "Anyway",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html"
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["engine.js", "settings.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}

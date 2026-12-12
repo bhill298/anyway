@@ -38,6 +38,7 @@ footer { border-top:2px solid; margin-top:32px; padding-top:16px; font-size:14px
 <main>
 <header><b>Anyway / Field notes</b> 12 Dec 2026</header>
 <h1>So what did it change?</h1>
+<p><b>This is the original experiment.</b> The finished extension leaves “Let’s dive in” alone and changes “Why this matters” even on its own. It also handles contrasts and several other phrases. To try the current rules, use the preview in the extension’s settings.</p>
 <p>I tried five phrases on a dozen pages where I’d seen at least one of them. Then I tried the same rules on seven older pieces and a page of JavaScript documentation. Two of the older ones had the exact heading I was looking for.</p>
 <nav aria-label="Compare wording">
 <button aria-pressed="false">Original</button><button aria-pressed="true">Plain</button><button aria-pressed="false">Jokes</button>
@@ -45,7 +46,9 @@ footer { border-top:2px solid; margin-top:32px; padding-top:16px; font-size:14px
 </nav>
 <p class="count" aria-live="polite"></p>
 <div id="examples"></div>
-<h2>How often would it fire?</h2>
+<h2>What changed in the final test?</h2>
+<p>I ran the finished add-on in Firefox on local copies of the extracted text. It changed 20 blocks of text across 10 of the 12 selected pages. Both older Mozilla headings changed as requested. The other five older works and MDN came through unchanged.</p>
+<h2>How often did the first five rules fire?</h2>
 <p>“Exact” counts full labels or opening phrases. “Guarded” also requires a different phrase in the same piece for <i>Why this matters</i> and <i>Let’s dive in</i>. That skips four matches in the first group along with both Mozilla headings.</p>
 <p>“Dashes” counts individual em dashes. “Pairs” counts short asides between two dashes in the same block. “Kept” counts the pairs on pages with at least one guarded phrase match. That last check saves Alice three very strange edits.</p>
 <div class="table"><table>
