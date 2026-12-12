@@ -22,13 +22,13 @@ Anyway needs site access to change the text you see. It makes the edits locally,
 
 ## Text files
 
-Run these from the repo root with Node.js 22 or newer.
+You can copy [anyway.cjs](skills/anyway/scripts/anyway.cjs) anywhere and run it with Node.js 22 or newer. It includes the rewrite engine and default rules. From the repo root, run
 
 ```sh
-node anyway.cjs draft.txt
-node anyway.cjs draft.txt -o edited.txt
-node anyway.cjs --jokes draft.txt -o regrettable.txt
-node anyway.cjs --config anyway-rules.json --seed review draft.txt
+node skills/anyway/scripts/anyway.cjs draft.txt
+node skills/anyway/scripts/anyway.cjs draft.txt -o edited.txt
+node skills/anyway/scripts/anyway.cjs --jokes draft.txt -o regrettable.txt
+node skills/anyway/scripts/anyway.cjs --config anyway-rules.json --seed review draft.txt
 ```
 
 The script reads UTF-8 and prints the result to standard output. Leave off the input path to read from a pipe. Use `-o` to write a new file with the original line endings and any UTF-8 BOM intact. If the file already exists, the script stops.
@@ -39,10 +39,10 @@ Each file counts as one article. Put headings and opening phrases at the start o
 
 ## Writing skill
 
-Point your agent at [SKILL.md](SKILL.md). For Codex on Windows, you can link the checkout into your skills folder. From the repo root, run this in PowerShell if the destination doesn’t already exist.
+Copy [skills/anyway](skills/anyway) into your agent’s skills folder. It contains the instructions, script and agent metadata. For Codex on Windows, you can also link the skill to your checkout. From the repo root, run this in PowerShell if the destination doesn’t already exist.
 
 ```powershell
-New-Item -ItemType Junction -Path "$HOME\.agents\skills\anyway" -Target (Get-Location).Path
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\anyway" -Target (Resolve-Path .\skills\anyway).Path
 ```
 
 Try “Use $anyway to check the release notes you just wrote.” The agent runs the script on its draft and checks the result in context. Sometimes it makes more sense to drop a heading altogether.
@@ -53,7 +53,7 @@ If you like a rule but hate one of its replacements, find the phrase in the edit
 
 The defaults live in [extension/rules.json](extension/rules.json). You can edit that file directly or replace it with an export. Keep existing rule IDs intact and give new rules their own IDs. Leave final punctuation off the phrases to match. Straight and curly apostrophes both work.
 
-After editing the file, reload the temporary add-on and refresh the page. For a signed copy, package an update. Your browser keeps any fields you’ve customized. The script reads the file each time it runs.
+After editing the file, reload the temporary add-on and refresh the page. For a signed copy, package an update. Your browser keeps any fields you’ve customized. If you change the extension’s default rules or rewrite engine, run `node scripts/sync-cli.cjs` to update the standalone script, then copy it to any installations that need the changes.
 
 ### When a phrase matches
 

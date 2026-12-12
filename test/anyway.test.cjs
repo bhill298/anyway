@@ -2,14 +2,15 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { spawnSync } = require("node:child_process");
-const { readFileSync, writeFileSync, mkdtempSync, rmSync } = require("node:fs");
+const { copyFileSync, readFileSync, writeFileSync, mkdtempSync, rmSync } = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const vm = require("node:vm");
 const engine = require("../extension/engine.js");
 const rules = require("../extension/rules.json");
 const run = (s, cfg = rules, chance = 0) => engine.rewriteText(s, cfg, { chance, seed: "test" });
-const cli = (args, input) => spawnSync(process.execPath, [path.resolve(__dirname, "../anyway.cjs"), ...args], { input });
+const script = path.resolve(__dirname, "../skills/anyway/scripts/anyway.cjs");
+const cli = (args, input) => spawnSync(process.execPath, [script, ...args], { input });
 const label = "Why this matters";
 const clone = () => structuredClone(rules);
 
@@ -159,6 +160,18 @@ test("only strips decorative emoji on matched headings, keeps citation numbers",
   assert.equal(run("A [cite: 3, 12] B :contentReference[oaicite:16]{index=16} C 〖85†L261-269〗."),
     "A [3, 12] B [16] C [85, L261-269].");
   assert.equal(run("[cite: 7]", { ...rules, citations: false }), "[cite: 7]");
+});
+
+test("the standalone CLI includes the current engine and rules", t => {
+  const sync = spawnSync(process.execPath, [path.resolve(__dirname, "../scripts/sync-cli.cjs"), "--check"]);
+  assert.equal(sync.status, 0, sync.stderr.toString());
+
+  const dir = mkdtempSync(path.join(os.tmpdir(), "anyway-standalone-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  copyFileSync(script, path.join(dir, "anyway.cjs"));
+  const result = spawnSync(process.execPath, ["anyway.cjs", "--seed", "test"], { cwd: dir, input: label, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, run(label));
 });
 
 test("UTF-8 CLI preserves BOM, line endings, Markdown fences and source files", t => {
