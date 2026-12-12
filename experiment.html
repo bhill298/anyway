@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anyway / First pass on 20 pages</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f9f7ef; color:#282723; font:16px/1.5 system-ui,sans-serif }
+main { max-width:970px; margin:auto; padding:40px 5% 72px }
+header { border-block:2px solid; padding:9px 0; display:flex; align-items:center; justify-content:space-between }
+small, header, th, .count { font:bold 12px/1.5 ui-monospace,Consolas,monospace; letter-spacing:.07em; text-transform:uppercase }
+h1, h2, blockquote { font-family:Georgia,serif; font-weight:normal; text-wrap:balance }
+h1 { font-size:clamp(40px,6vw,66px); line-height:1.03; margin:36px 0 12px; letter-spacing:-.04em }
+h2 { font-size:32px; line-height:1.15; margin:36px 0 8px }
+p { max-width:72ch; margin:10px 0 20px }
+nav { display:flex; gap:8px; align-items:center; margin:28px 0 12px; flex-wrap:wrap }
+button, label { font:inherit; font-weight:600; cursor:pointer }
+button { background:transparent; border:1px solid #38362c; color:inherit; border-radius:30px; padding:8px 16px }
+button[aria-pressed=true] { background:#243d34; color:white }
+button:hover { box-shadow:0 0 0 2px #adbcaa }
+label { margin-left:auto; display:flex; align-items:center; gap:5px; font-size:14px }
+input { accent-color:#243d34; width:18px; height:18px }
+a { color:#225848; text-underline-offset:3px }
+section { border-bottom:1px solid #ceccbf; display:grid; grid-template-columns:31% 1fr; padding:20px 0; gap:12px }
+section a { font-size:14px }
+blockquote { font-size:23px; margin:0; line-height:1.37; text-wrap:pretty }
+mark { background:#f6dda2; color:inherit; padding:1px 0 }
+del { text-decoration-color:#ae422e; text-decoration-thickness:1.5px; color:#675e52 }
+.count { color:#225848; margin:0; padding:12px 0; border-block:1px solid }
+.table { overflow:auto }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:14px }
+td, th { border-bottom:1px solid #d7d4c7; text-align:right; padding:9px 6px }
+td:first-child, th:first-child, th[colspan] { text-align:left }
+th[colspan] { background:#e5eadf; padding-left:9px }
+footer { border-top:2px solid; margin-top:32px; padding-top:16px; font-size:14px }
+@media(max-width:650px) {main{padding-top:18px}section{grid-template-columns:1fr;gap:4px}label{margin:5px 0}blockquote{font-size:21px}header{font-size:11px}}
+</style>
+<main>
+<header><b>Anyway / Field notes</b> 12 Dec 2026</header>
+<h1>So what did it change?</h1>
+<p>I tried five phrases on a dozen pages where I’d seen at least one of them. Then I tried the same rules on seven older pieces and a page of JavaScript documentation. Two of the older ones had the exact heading I was looking for.</p>
+<nav aria-label="Compare wording">
+<button aria-pressed="false">Original</button><button aria-pressed="true">Plain</button><button aria-pressed="false">Jokes</button>
+<label><input type="checkbox" checked> Require another cue for common phrases</label>
+</nav>
+<p class="count" aria-live="polite"></p>
+<div id="examples"></div>
+<h2>How often would it fire?</h2>
+<p>“Exact” counts full labels or opening phrases. “Guarded” also requires a different phrase in the same piece for <i>Why this matters</i> and <i>Let’s dive in</i>. That skips four matches in the first group along with both Mozilla headings.</p>
+<p>“Dashes” counts individual em dashes. “Pairs” counts short asides between two dashes in the same block. “Kept” counts the pairs on pages with at least one guarded phrase match. That last check saves Alice three very strange edits.</p>
+<div class="table"><table>
+<thead><tr><th>Page</th><th>Words</th><th>Exact</th><th>Guarded</th><th>Dashes</th><th>Pairs</th><th>Kept</th></tr></thead>
+<tbody></tbody></table></div>
+<footer>
+<small>About the sample</small>
+<p>These are the first experiment’s counts, using headings, paragraphs and list items from downloaded HTML. I skipped code blocks, navigation, forms and block quotes. The word counts are approximate. The examples show short excerpts, with sample replacements highlighted. The jokes tab deliberately shows a joke every time one is available.</p>
+<p>I chose pages for their wording, so this can’t tell us how often the rules would fire on the web in general or who wrote any of it. The two older Mozilla articles were specifically picked to see if the heading would cause trouble.</p>
+<p>Phrase ideas came from the <a href="https://programasweights.com/claudish/dictionary">Claudish dictionary</a>, <a href="https://github.com/shitijkarsolia/llm-smells/blob/main/SKILL.md">llm-smells</a> and <a href="https://promptplay.io/guides/ai-slop-words-list-by-model">PromptPlay</a>. I left single words alone. I’d want “load-bearing” to survive an article about a wall.</p>
+</footer>
+</main>
+<script>
+const sources = [
+  ["DEV · Multi-voice dialogue","https://dev.to/voice_developer/build-a-multi-voice-dialogue-generator-39a3",692,2,2,2,0,0],
+  ["DEV · Embedding media","https://dev.to/d-libro-digital-skills/how-to-embed-media-and-icons-with-html-and-ai-help-1agf",775,1,0,11,2,0],
+  ["DEV · Chat systems","https://dev.to/sgchris/building-a-chat-system-like-whatsapp-real-time-at-scale-1o2g",1033,1,0,1,0,0],
+  ["DEV · Relay testing","https://dev.to/zhuanxyz/your-relay-passed-the-short-test-now-run-the-200k-token-one-3pnm",972,1,1,17,2,2],
+  ["DEV · Proof of reserves","https://dev.to/bitbyline/what-is-proof-of-reserves-in-crypto-a-receipt-not-an-audit-22p8",1104,1,1,5,0,0],
+  ["DEV · Email validation","https://dev.to/detroitwebagent/block-fake-and-typo-emails-at-signup-in-about-15-lines-40hl",144,1,1,0,0,0],
+  ["Forth · Browser fingerprints","https://insight.forth.ink/guides/browser-fingerprint/",375,1,0,0,0,0],
+  ["DESN 378 · Workshop","https://code-and-design.org/2/weeks/week-0/",799,1,0,11,0,0],
+  ["Augment · Development tools","https://www.augmentcode.com/learn/how-to-set-up-coding-tools-efficiently-developer-guide",2188,1,1,0,0,0],
+  ["Dunegrass · Bread flour","https://dunegrass.b-cdn.net/posts/is-bread-flour-high-gluten-flour/",2165,1,1,24,4,4],
+  ["Oveniva · Oven efficiency","https://oveniva.top/oven-reviews/how-to-reduce-oven-energy-costs-without-sacrificing-performance-expert-review/",1279,1,1,3,1,1],
+  ["Hodgen · Monitoring agents","https://hodgen.ai/blog/observability-for-ai-agent-fleet-opentelemetry-explained",1241,1,1,0,0,0],
+  ["Mozilla · WebAssembly (2017)","https://blog.mozilla.org/en/firefox/the-ways-web-assembly-will-transform-internet-health/",592,1,0,1,0,0],
+  ["Mozilla · Collaboration (2020)","https://blog.mozilla.org/community/2020/09/10/weaving-safety-into-the-fabric-of-open-source/",2107,1,0,0,0,0],
+  ["Mozilla · Firefox Quantum (2017)","https://blog.mozilla.org/en/mozilla/introducing-firefox-quantum/",705,0,0,5,0,0],
+  ["Joel on Software · Rewrites (2000)","https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/",1425,0,0,0,0,0],
+  ["Paul Graham · Meetings (2009)","https://www.paulgraham.com/makersschedule.html",1115,0,0,0,0,0],
+  ["Strunk · The Elements of Style","https://www.gutenberg.org/files/37134/37134-h/37134-h.htm",11431,0,0,6,0,0],
+  ["Carroll · Alice in Wonderland","https://www.gutenberg.org/files/11/11-h/11-h.htm",26364,0,0,262,3,0],
+  ["MDN · JavaScript functions","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",2603,0,0,6,0,0]
+];
+// Source number, original span, two alternatives and the surrounding text.
+const clips = [
+  [0,"Why this matters","So what?","I'm violently shitting myself rn","","<br>Character differentiation …"],
+  [0,"Let’s dive in!","Getting started","I’ve already taken my pants off so I guess we’re doing this","","<br>Prerequisites"],
+  [5,"One honest caveat","One limitation","The part I was hoping you wouldn’t ask about","","<br>It doesn't do SMTP mailbox probing."],
+  [8,"Here's where it gets interesting.","There’s a wrinkle.","I'm gonna need you to start being interested now.",""," Even with perfect version management, you still have the OS problem."],
+  [11,"Here's the part most people miss.","One detail people often miss.","Apparently we all scrolled past this bit.",""," You cannot trust the AI to tell you it did the job."],
+  [9," — glutenin and gliadin — "," (glutenin and gliadin) ",null,"… proteins in wheat","meet water …"],
+  [9,"But here’s where it gets interesting:","But there’s a catch:","But wait, there's a whole other damn thing:",""," protein content alone doesn’t guarantee good gluten."],
+  [6,"Why this matters","What difference does it make?","Fine, I’ll justify the last six paragraphs","","<br>A website can see your language and screen size."],
+  [12,"Why this matters","So what?","I'm violently shitting myself rn","","<br>If you’re thinking, “How does this affect me? …"],
+  [1," — and a little help from AI — "," (and a little help from AI) ",null,"… a basic understanding of HTML","you can embed and style media faster than ever."],
+  [18,"—I hardly know, sir, just at present—"," (I hardly know, sir, just at present) ",null,"…","…"]
+];
+const table = document.querySelector("tbody");
+const buttons = [...document.querySelectorAll("button")];
+const guarded = document.querySelector("input");
+function link(i) {
+  const a = document.createElement("a");
+  a.href = sources[i][1];
+  a.textContent = sources[i][0];
+  return a;
+}
+sources.forEach(([name,url,...numbers],i) => {
+  const group = {0:"12 selected pages",12:"7 older works",19:"Current documentation"}[i];
+  if (group) {
+    const heading = document.createElement("th");
+    heading.colSpan = 7;
+    heading.textContent = group;
+    table.insertRow().append(heading);
+  }
+  const row = table.insertRow();
+  row.insertCell().append(link(i));
+  for (const n of numbers) row.insertCell().textContent = n.toLocaleString("en-US");
+});
+function show(mode) {
+  buttons.forEach((b,i) => b.setAttribute("aria-pressed",String(i===mode)));
+  const box = document.getElementById("examples");
+  box.replaceChildren();
+  let changed = 0;
+  for (const [i,before,plain,funny,start,end] of clips) {
+    const edit = mode && (!guarded.checked || sources[i][4] > 0);
+    const section = document.createElement("section");
+    section.append(link(i));
+    const quote = document.createElement("blockquote");
+    quote.append(start);
+    const span = document.createElement(edit ? "mark" : "span");
+    span.textContent = edit ? ((mode===2 && funny) || plain) : before;
+    quote.append(span);
+    if (end.startsWith("<br>")) quote.append(document.createElement("br"));
+    quote.append(end.replace("<br>",""));
+    section.append(quote);
+    box.append(section);
+    if (edit) changed++;
+  }
+  document.querySelector(".count").textContent = mode ? changed+" of "+clips.length+" excerpts changed" : "Original excerpts";
+}
+buttons.forEach((b,i) => b.onclick = () => show(i));
+guarded.onchange = () => show(buttons.findIndex(b => b.getAttribute("aria-pressed")==="true"));
+show(1);
+</script>
+</html>
