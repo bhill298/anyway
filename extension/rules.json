@@ -1,0 +1,514 @@
+{
+  "version": 1,
+  "matching": "guarded",
+  "dashes": "guarded",
+  "chance": 0,
+  "emoji": true,
+  "citations": true,
+  "rules": [
+    {
+      "id": "why-this-matters",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["Why this matters"],
+      "plain": ["So what?", "What difference does this make?", "Why care?", "What’s at stake", "Why it makes a difference", "The reason to care"],
+      "jokes": ["I'm violently shitting myself rn", "I swear this is going somewhere", "My god, the implications", "I was hoping you’d ask because I made a whole heading for it"]
+    },
+    {
+      "id": "one-honest-caveat",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["One honest caveat", "An honest caveat", "The honest caveat"],
+      "plain": ["One caveat", "One thing to keep in mind", "A word of caution"],
+      "jokes": ["The part I was hoping you wouldn’t ask about", "One little asterisk with a lot going on", "There is, of course, a catch"]
+    },
+    {
+      "id": "heres-where-it-gets-interesting",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["Here's where it gets interesting", "But here's where it gets interesting", "Now here's where it gets interesting", "And here's where it gets interesting", "Here's where things get interesting", "But here's where things get interesting", "Now here's where things get interesting", "And here's where things get interesting"],
+      "plain": ["Here’s the interesting bit", "This part’s interesting", "One detail stands out"],
+      "jokes": ["I'm gonna need you to start being interested now", "I’m told it picks up around here", "This part got a little star in the margin"]
+    },
+    {
+      "id": "heres-the-part-most-people-miss",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["Here's the part most people miss", "Here's what most people miss", "And here's what most people miss", "But here's what most people miss", "This is what most people miss", "And this is what most people miss"],
+      "plain": ["One thing people tend to miss", "A detail most people overlook", "This is easy to miss"],
+      "jokes": ["Apparently we all scrolled past this bit", "This is where most of us apparently stopped reading", "In case your eyes glazed over a paragraph ago"]
+    },
+    {
+      "id": "why-it-matters",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Why it matters"],
+      "plain": ["What’s at stake", "What difference does it make?", "Why care?"],
+      "jokes": ["So what’s the big damn deal?", "This had better be going somewhere", "Please pretend this was your next question"]
+    },
+    {
+      "id": "heres-the-kicker",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Here's the kicker", "And here's the kicker", "But here's the kicker", "Now here's the kicker"],
+      "plain": ["Here’s the surprising part", "There’s a twist", "The surprise"],
+      "jokes": ["Get a load of this", "You’re gonna love this bit", "You may want to put your drink down"]
+    },
+    {
+      "id": "the-uncomfortable-truth",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["The uncomfortable truth", "An uncomfortable truth", "The uncomfortable reality"],
+      "plain": ["The hard part", "What’s hard to admit", "The unpleasant bit"],
+      "jokes": ["The part we’d all prefer to skip", "Well, this is awkward", "I liked this better before I knew"]
+    },
+    {
+      "id": "and-honestly",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["And honestly", "But honestly"],
+      "plain": ["Frankly", "To be honest", "If I’m being honest"],
+      "jokes": ["I’ve decided to try honesty for a bit", "Fuck it, I’ll say it", "I guess we’re saying this out loud"]
+    },
+    {
+      "id": "the-honest-answer",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["The honest answer", "The genuine answer", "My honest answer"],
+      "plain": ["The answer", "The straight answer", "A frank answer"],
+      "jokes": ["Since apparently we’re under oath", "My answer, pinky swear", "Having consulted with myself"]
+    },
+    {
+      "id": "what-most-people-get-wrong",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["What most people get wrong", "What everyone gets wrong", "What people usually get wrong"],
+      "plain": ["A common mistake", "Where people go wrong", "What people often get wrong"],
+      "jokes": ["Where a lot of us screw up", "The part that trips damn near everyone up", "A popular way to get this wrong"]
+    },
+    {
+      "id": "what-this-means-for-you",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["What this means for you", "What it means for you", "What that means for you"],
+      "plain": ["How this affects you", "What changes for you", "How it applies to you"],
+      "jokes": ["Your problem, specifically", "Anyway, back to you", "How you got dragged into this"]
+    },
+    {
+      "id": "the-thing-to-internalize",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["The thing to internalize", "The key thing to remember", "The one thing to remember"],
+      "plain": ["One thing to remember", "Keep this in mind", "The main point"],
+      "jokes": ["The bit to write on your hand", "This part’s on the quiz", "If you’re only reading the headings, hi"]
+    },
+    {
+      "id": "heres-why-it-works",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Here's why it works", "Here's why this works", "Here's why that works"],
+      "plain": ["Why it works", "How it works", "The reason it works"],
+      "jokes": ["How the hell does that work?", "How it pulls that off", "Why this contraption works"]
+    },
+    {
+      "id": "heres-the-thing",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Here's the thing", "But here's the thing", "And here's the thing"],
+      "plain": ["Here’s the point", "One thing to consider", "The thing is"],
+      "jokes": ["Allow me to get to the point", "OK so there’s a thing", "I’ll get to it, hang on"]
+    },
+    {
+      "id": "youre-absolutely-right",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["You're absolutely right", "You are absolutely right", "You're exactly right", "You're absolutely correct", "You are absolutely correct"],
+      "plain": ["You’re right", "That’s right", "Correct"],
+      "jokes": ["Yep, you called it", "You win this round", "I have consulted the scoreboard and you are correct"]
+    },
+    {
+      "id": "youre-right-to-push-back",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["You're right to push back", "You are right to push back", "You're absolutely right to push back", "You're right to push back on that", "You're absolutely right to push back on that"],
+      "plain": ["That’s a fair objection", "You’re right to question that", "Fair point"],
+      "jokes": ["Yeah, that deserved some pushback", "Fair, I walked into that one", "I can see why you called bullshit"]
+    },
+    {
+      "id": "youre-right-to-call-me-out-on-that",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["You're right to call me out on that", "You are right to call me out on that", "You're absolutely right to call that out", "You're right to flag that"],
+      "plain": ["Fair point", "Good catch", "You’re right to flag it"],
+      "jokes": ["Yeah, you got me there", "I did kinda walk into that", "Fair enough, that one’s on me"]
+    },
+    {
+      "id": "great-question",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Great question", "That's a great question", "That's an excellent question", "Excellent question", "What a great question"],
+      "plain": ["Good question", "That’s a good question", "Worth asking"],
+      "jokes": ["Full marks for the question", "Hell of a question", "A gold star for asking"]
+    },
+    {
+      "id": "now-i-have-the-complete-picture",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["Now I have the complete picture", "I now have the full picture", "Now I have the full picture", "I now have the complete picture"],
+      "plain": ["I see how it fits together now", "I get it now", "That clears it up"],
+      "jokes": ["OK, I’ve caught up with the rest of the class", "It’s finally clicked, everybody", "I’m up to speed, allegedly"]
+    },
+    {
+      "id": "i-want-to-gently-push-back",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["I want to gently push back", "I'd like to gently push back", "Let me gently push back"],
+      "plain": ["I disagree a bit", "I have a small objection", "I’d question that"],
+      "jokes": ["I have a small bone to pick", "I’m going to be slightly difficult here", "Permission to quibble"]
+    },
+    {
+      "id": "i-want-to-gently-push-back-on",
+      "kind": "prefix",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["I want to gently push back on", "I'd like to gently push back on", "Let me gently push back on"],
+      "plain": ["I’d question", "I disagree a bit with", "I have a small objection to"],
+      "jokes": ["I have a minor bone to pick with", "I’m gonna quibble a bit with", "Allow me to be mildly annoying about"]
+    },
+    {
+      "id": "as-of-my-last-knowledge-update",
+      "kind": "prefix",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["As of my last knowledge update", "As of my last training update", "As of my knowledge cutoff", "As of my knowledge cut-off"],
+      "plain": ["As of the last update I have", "As of my most recent information", "As of the latest information I have"],
+      "jokes": ["As of the last time anyone told me anything", "As of my last delivery of facts", "As of the last time they refilled my head"]
+    },
+    {
+      "id": "youre-picking-up-on-a-pattern-that-very-few-notice",
+      "kind": "line",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["You're picking up on a pattern that very few notice", "You're seeing a pattern most people miss"],
+      "plain": ["Few people spot that pattern", "You’ve noticed something most people miss", "That pattern is easy to miss"],
+      "jokes": ["Look at you noticing the thing almost nobody notices", "Congrats on spotting the pattern most of us missed", "Very few people apparently got this far"]
+    },
+    {
+      "id": "perfect-lets-lock-that-in",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["Perfect, let's lock that in", "Great, let's lock that in", "Let's lock that in"],
+      "plain": ["Let’s go with that", "Let’s settle on that", "We’ll go with that"],
+      "jokes": ["OK, in pen this time", "Let’s call it before we change our minds", "Sold to the person who suggested it"]
+    },
+    {
+      "id": "i-hope-this-helps",
+      "kind": "closing",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["I hope this helps", "Hope this helps", "I hope that helps"],
+      "plain": ["I hope that’s useful", "Hope that helps you out", "I hope this was useful"],
+      "jokes": ["Fingers crossed that helped", "Hopefully that did something for you", "Hope that was worth the scrolling"]
+    },
+    {
+      "id": "let-me-know-if-you-have-any-other-questions",
+      "kind": "closing",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Let me know if you have any other questions", "Let me know if you have any further questions", "Feel free to ask if you have any questions", "Feel free to ask if you have any other questions"],
+      "plain": ["Ask away if anything’s unclear", "If you have more questions, just ask", "Happy to answer other questions"],
+      "jokes": ["Questions are still legal", "I’m still here if you have more questions", "Further questions may be submitted to the same guy"]
+    },
+    {
+      "id": "would-you-like-me-to-break-that-down-further",
+      "kind": "closing",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["Would you like me to break that down further", "Would you like me to break this down further", "Want me to break that down further"],
+      "plain": ["Want more detail?", "Should I explain that in more detail?", "Would you like a longer explanation?"],
+      "jokes": ["Want me to make this even longer?", "Wanna go through that one bit at a time?", "Would more words help here?"]
+    },
+    {
+      "id": "happy-to-help",
+      "kind": "closing",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Happy to help", "I'm happy to help", "Always happy to help"],
+      "plain": ["Glad to help", "Happy to lend a hand", "Glad I could help"],
+      "jokes": ["At your service, apparently", "My pleasure, I live here", "Happy to be of some use"]
+    },
+    {
+      "id": "load-bearing-assumption",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["load-bearing assumption", "load bearing assumption"],
+      "plain": ["key assumption", "central assumption", "crucial assumption"],
+      "jokes": ["suspiciously important assumption", "very busy little assumption", "pretty damn crucial assumption"]
+    },
+    {
+      "id": "load-bearing-assumptions",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["load-bearing assumptions", "load bearing assumptions"],
+      "plain": ["key assumptions", "central assumptions", "crucial assumptions"],
+      "jokes": ["suspiciously important assumptions", "very busy little assumptions", "pretty damn crucial assumptions"]
+    },
+    {
+      "id": "the-honest-shape-of",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["the honest shape of"],
+      "plain": ["the actual form of", "the real structure of", "the actual structure of"],
+      "jokes": ["the shape, under oath, of", "the honest-to-god shape of", "the shape, pinky swear, of"]
+    },
+    {
+      "id": "a-durable-path-forward",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["a durable path forward"],
+      "plain": ["a lasting way forward", "a long-term plan", "a way to proceed that will hold up"],
+      "jokes": ["a plan that’ll still work next Tuesday", "a way forward we won’t have to redo every week", "a plan with an actual shelf life"]
+    },
+    {
+      "id": "doing-a-lot-of-quiet-work",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["doing a lot of quiet work"],
+      "plain": ["doing more than it seems", "doing a lot behind the scenes", "doing more than you’d think"],
+      "jokes": ["working a surprising amount of unpaid overtime", "doing half the damn job in the background", "doing quite a bit without making a fuss"]
+    },
+    {
+      "id": "its-x-not-y",
+      "kind": "positive",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["It’s X, not Y"],
+      "plain": ["{s} {x}. {p} isn’t {y}", "{s} {x} rather than {y}", "{s} {x} as opposed to {y}"],
+      "jokes": ["{s} {x}. Cross {y} off the list", "{s} {x} (sorry, {y} didn’t make the cut)", "{s} {x}. We can rule out {y}"]
+    },
+    {
+      "id": "its-not-x-its-y",
+      "kind": "reverse",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["It’s not X. It’s Y"],
+      "plain": ["{s} {y} rather than {x}", "{s} {y}. {p} isn’t {x}", "{s} {y} as opposed to {x}"],
+      "jokes": ["{s} {y}. Cross {x} off the list", "{s} {y}. We can rule out {x}", "{s} {y} ({x} didn’t make the cut)"]
+    },
+    {
+      "id": "x-not-y",
+      "kind": "fragment",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["X, not Y"],
+      "plain": ["{x} rather than {y}", "{x} instead of {y}", "{x} as opposed to {y}"],
+      "jokes": ["{x} ({y} can sit this one out)", "{x} (sorry, {y} didn’t make the cut)", "{x} ({y} has been excused)"]
+    },
+    {
+      "id": "its-not-just-x-its-y",
+      "kind": "both",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["It’s not just X, it’s Y"],
+      "plain": ["{s} both {x} and {y}", "{s} {x} and also {y}", "{s} {x} as well as {y}"],
+      "jokes": ["{s} {x} and, while we’re at it, {y}", "{s} {x} (surprise, it’s also {y})", "{s} {x} and, for good measure, {y}"]
+    },
+    {
+      "id": "the-takeaway",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["The takeaway", "The key takeaway", "The main takeaway"],
+      "plain": ["The main point", "What to remember", "The gist"],
+      "jokes": ["What you were supposed to get out of all that", "The bit I’d underline", "In case you were skimming"]
+    },
+    {
+      "id": "key-takeaways",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Key takeaways", "The key takeaways", "Main takeaways", "Takeaways"],
+      "plain": ["Main points", "What to remember", "A quick recap"],
+      "jokes": ["For those of you who skipped to the end", "The bits worth writing down", "What I could’ve just said at the start"]
+    },
+    {
+      "id": "the-bottom-line",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["The bottom line", "Bottom line"],
+      "plain": ["In short", "The upshot", "The gist"],
+      "jokes": ["To make a long story slightly less long", "I’ll shut up after this", "For the love of god, the point"]
+    },
+    {
+      "id": "the-fix",
+      "kind": "label",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["The fix", "The solution"],
+      "plain": ["How to fix it", "A way to fix it", "What to do about it"],
+      "jokes": ["How to unfuck it", "How to make it quit doing that", "Getting the damn thing to work"]
+    },
+    {
+      "id": "blast-radius-of-this-change",
+      "kind": "technical",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["blast radius of this change"],
+      "plain": ["potential impact of this change", "scope of the effects of this change", "reach of this change"],
+      "jokes": ["number of things this change could break", "amount of trouble this change could cause", "potential mess from this change"]
+    },
+    {
+      "id": "blast-radius-of-the-change",
+      "kind": "technical",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["blast radius of the change"],
+      "plain": ["potential impact of the change", "reach of the change", "scope of the effects of the change"],
+      "jokes": ["number of things the change could break", "amount of trouble the change could cause", "potential mess from the change"]
+    },
+    {
+      "id": "reduce-the-blast-radius",
+      "kind": "technical",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["reduce the blast radius", "limit the blast radius", "minimize the blast radius"],
+      "plain": ["limit the impact", "contain the damage", "keep the effects local"],
+      "jokes": ["keep the mess contained", "break fewer things at once", "keep the damage to a dull roar"]
+    },
+    {
+      "id": "belt-and-suspenders-approach",
+      "kind": "technical",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["belt-and-suspenders approach", "belt and suspenders approach"],
+      "plain": ["doubly cautious approach", "two-layer precaution", "backup for the first precaution"],
+      "jokes": ["plan for when the backup needs a backup", "way of being cautious twice", "backup plan for the backup plan"]
+    },
+    {
+      "id": "an-escape-hatch",
+      "kind": "technical",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["an escape hatch"],
+      "plain": ["a way out", "a fallback", "an alternative route"],
+      "jokes": ["a way to bail out", "an “oh shit” option", "a way to get out of this mess"]
+    },
+    {
+      "id": "the-escape-hatch",
+      "kind": "technical",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["the escape hatch"],
+      "plain": ["the way out", "the fallback", "the alternative route"],
+      "jokes": ["the “oh shit” option", "the way to bail out", "the way out of this mess"]
+    },
+    {
+      "id": "the-shape-of-the-problem",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["the shape of the problem"],
+      "plain": ["the nature of the problem", "the outline of the problem", "the basic structure of the problem"],
+      "jokes": ["the general outline of the mess", "the approximate dimensions of the headache", "the general situation we’ve gotten ourselves into"]
+    },
+    {
+      "id": "the-spine-of-the-argument",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["the spine of the argument"],
+      "plain": ["the main thread of the argument", "the core of the argument", "the argument’s central point"],
+      "jokes": ["the bit holding the argument together", "the part of the argument doing the heavy lifting", "the part the rest of the argument leans on"]
+    },
+    {
+      "id": "the-surface-area-of-the-api",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["the surface area of the API"],
+      "plain": ["the scope of the API", "the range of features the API exposes", "the extent of what the API exposes"],
+      "jokes": ["the amount of stuff the API exposes", "the extent of what you can poke at through the API", "the amount of stuff hanging off the API"]
+    },
+    {
+      "id": "maps-cleanly-onto",
+      "kind": "technical",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["maps cleanly onto", "maps cleanly to"],
+      "plain": ["corresponds closely to", "fits neatly with", "lines up well with"],
+      "jokes": ["lines up suspiciously well with", "fits pretty damn well with", "lines up quite nicely with"]
+    },
+    {
+      "id": "quietly-doing-a-lot-of-work",
+      "kind": "inline",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["quietly doing a lot of work"],
+      "plain": ["doing more than it seems", "doing a lot behind the scenes", "doing more than you’d think"],
+      "jokes": ["working overtime without making a fuss", "doing half the damn job in the background", "doing quite a bit without making a scene"]
+    },
+    {
+      "id": "im-genuinely-uncertain",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["I'm genuinely uncertain", "I am genuinely uncertain"],
+      "plain": ["I’m really not sure", "I’m honestly unsure", "I’m quite uncertain"],
+      "jokes": ["I really don’t know on this one", "I’m genuinely stumped here", "I’m pretty damn unsure"]
+    },
+    {
+      "id": "im-genuinely-uncertain-about",
+      "kind": "prefix",
+      "enabled": true,
+      "needsCue": false,
+      "matches": ["I'm genuinely uncertain about", "I am genuinely uncertain about"],
+      "plain": ["I’m really not sure about", "I’m quite unsure about", "I’m honestly unsure about"],
+      "jokes": ["I’m pretty damn unsure about", "I’m honestly scratching my head over", "I’m really not sure what to make of"]
+    },
+    {
+      "id": "heres-what-that-actually-looks-like",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Here's what that actually looks like", "Here's what this actually looks like", "Here's what it actually looks like"],
+      "plain": ["Here’s an example", "Here’s how it looks in practice", "Here’s what it looks like"],
+      "jokes": ["I’ve finally gotten to the example", "Allow me to point at the thing", "Here’s the damn thing"]
+    },
+    {
+      "id": "heres-whats-actually-happening",
+      "kind": "opener",
+      "enabled": true,
+      "needsCue": true,
+      "matches": ["Here's what's actually happening", "Here's what's actually going on"],
+      "plain": ["What’s happening", "Here’s what’s going on", "What’s really happening"],
+      "jokes": ["What the hell is going on here?", "I’ve decided to explain what’s going on", "Here’s what’s going on under all those words"]
+    }
+  ]
+}

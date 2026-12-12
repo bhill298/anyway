@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anyway / Browser test</title>
+<style>
+body { background:#faf8f1; color:#242923; max-width:700px; margin:auto; padding:6vw; font:20px/1.5 Georgia,serif }
+header,aside,button,footer { font:15px/1.5 system-ui,sans-serif }
+header,footer { padding:15px 0; border-block:1px solid #244d40 }
+h1 { font-size:clamp(32px,6vw,52px); letter-spacing:-.04em; line-height:1.12 }
+h2 { font-size:25px }
+button { color:white; background:#244d40; border:0; padding:10px 16px; border-radius:6px; cursor:pointer }
+aside { margin:2em 0; padding:18px; background:#e3ede5 }
+</style>
+<header>ANYWAY / Firefox test page</header>
+<article id="story">
+  <h1>My least successful backup</h1>
+  <h2><a href="#reason"></a>💡 Why <em>this</em> matters</h2>
+  <p>It’s a cache, not a backup. The drive — the only one I had — quit on Thursday.</p>
+  <p><strong>One honest caveat:</strong> I’d been meaning to replace it since April.</p>
+  <p>Speed, not reliability.</p>
+  <p>The recovery log claimed otherwise. [cite: 3, 12]</p>
+</article>
+<button id="append">Add another heading</button>
+<aside>
+  <b>With the default rules, look for six edits.</b>
+  <p>The heading, both contrasts, the paired dashes, the caveat and the citation should change. Add another heading to test the page after it loads. Turn Anyway off in the toolbar to see the originals.</p>
+</aside>
+<article>
+  <h2>The fix</h2>
+  <p>This second article has only one common label. The drive — brand new — still works.</p>
+  <p>Let’s dive in!</p>
+  <p>We need time, not money.</p>
+  <p>Why this matters to me is hard to explain.</p>
+  <blockquote><p>Speed, not reliability.</p></blockquote>
+  <p contenteditable="true">Why this matters</p>
+</article>
+<footer>Everything in the second article should stay as written. Its last line is editable.</footer>
+<script>
+document.getElementById("append").onclick = () => {
+  const heading = document.createElement("h2");
+  heading.textContent = "Why this matters";
+  document.getElementById("story").append(heading);
+};
+</script>
+</html>

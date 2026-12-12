@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anyway / Preferences</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="options.js"></script>
+</head>
+<body class="settings">
+  <header>
+    <img alt="" src="icon.svg" width="32" height="32"><strong>Anyway</strong>
+    <span class="right hint" role="status" id="status"></span>
+    <button id="save" class="primary" disabled>Save changes</button>
+  </header>
+  <main>
+    <h1>What gets changed?</h1>
+    <p>Only the wording you turn on below. Edits stay in this browser. You can pause them on any site from the toolbar.</p>
+    <div class="controls">
+      <label>Matching
+        <select id="matching">
+          <option value="guarded">Use each rule’s setting</option>
+          <option value="exact">No second cue needed</option>
+          <option value="strict">Always require a second cue</option>
+        </select>
+      </label>
+      <label>Em dashes
+        <select id="dashes">
+          <option value="guarded">Pairs in matched articles</option>
+          <option value="off">Leave them alone</option>
+          <option value="pairs">Pairs everywhere</option>
+          <option value="singles">Pairs and singles in matched articles</option>
+        </select>
+      </label>
+      <label>Jokes <span class="hint">(can include profanity)</span>
+        <select id="chance">
+          <option value="0">Off</option>
+          <option value="33">About 1 in 3</option>
+          <option value="50">About half</option>
+          <option value="100">Whenever possible</option>
+        </select>
+      </label>
+    </div>
+    <div class="bar flags">
+      <label><input id="emoji" type="checkbox"> Remove emoji before matched headings</label>
+      <label><input id="citations" type="checkbox"> Clean up broken citation markers</label>
+    </div>
+    <section>
+      <div class="bar"><h2>Try it out</h2><button id="again" class="right">Another version</button></div>
+      <div class="duo">
+        <label>Original<textarea id="sample" rows="4" spellcheck="false">Why this matters
+The backup — the only one we had — was still on the old drive.
+One honest caveat: We haven’t tested the restore yet.</textarea></label>
+        <div><span class="label">With your edits</span><div id="result" aria-live="polite"></div></div>
+      </div>
+    </section>
+    <section>
+      <div class="bar"><h2>Phrase rules</h2><span class="hint" id="total"></span><button id="add" class="right">+ Add rule</button></div>
+      <div class="editor">
+        <div>
+          <input id="filter" type="search" aria-label="Find a phrase" placeholder="Find a phrase…">
+          <div id="list" aria-label="Phrase rules"></div>
+        </div>
+        <div id="fields">
+          <div class="bar">
+            <label><input id="enabled" type="checkbox"> Enabled</label>
+            <label><input id="needsCue" type="checkbox"> Require a second cue</label>
+            <button class="right small" id="remove">Remove</button>
+          </div>
+          <p class="hint">A second cue means another enabled rule matches in the same article or file. Repeating this phrase doesn’t count.</p>
+          <label>Where to match<select id="kind"></select></label>
+          <p id="kindHint" class="hint"></p>
+          <label>Look for<textarea id="matches" rows="3" spellcheck="false"></textarea></label>
+          <p class="hint">One per line. Leave off final punctuation in the match. Straight and curly apostrophes both work.</p>
+          <div class="duo">
+            <label>Plain replacements<textarea id="plain" rows="6"></textarea></label>
+            <label>Jokes <span class="hint">(optional)</span><textarea id="jokes" rows="6"></textarea></label>
+          </div>
+          <p class="hint">One replacement per line. If you leave jokes blank, this rule always uses plain wording.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Use the same rules elsewhere</h2>
+      <p>Export a copy for another browser or the text script. Your paused sites stay here. Imported rules take effect when you save.</p>
+      <div class="bar">
+        <button id="export">Export JSON</button><button id="import">Import JSON</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button class="right" id="reset">Restore defaults</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
