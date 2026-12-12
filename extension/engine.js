@@ -283,6 +283,13 @@ globalThis.Anyway = (() => {
       : /(?<=[A-Za-z])[ \t\u00a0]*—[ \t\u00a0]*([\w][\w ,'’/-]{0,74}?)[ \t\u00a0]*—[ \t\u00a0]*(?=[a-z])/u;
     const m = pattern.exec(text);
     if (!m) return;
+    // A second separator can lead into a credit URL or a separate contrast.
+    // Parentheses would leave that last part hanging off the sentence.
+    if (!only) {
+      const tail = text.slice(m.index + m[0].length);
+      if (/^(?:https?:\/\/|(?:[a-z0-9-]+\.)+[a-z]{2,}\b)/iu.test(tail)) return;
+      if (/^(?:not|never)\s+(?:an?|the)\b/iu.test(tail)) return;
+    }
     return { start: m.index, end: m.index + m[0].length, value: only ? " - " : " (" + m[1] + ") " };
   }
 
