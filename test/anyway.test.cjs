@@ -83,6 +83,21 @@ test("checks dashes only on qualifying text, respecting quotations", () => {
   }
 });
 
+test("preserves credit separators and dashes that introduce a rebuttal", () => {
+  const source = [
+    "Night train — Sunday edition — timetables.example.org/routes",
+    "Weather report — Daily update — https://example.org",
+    "The total is an estimate — labor and parts — never a firm quote.",
+    "It was a rehearsal — costumes and all — not the premiere."
+  ].join("\n");
+  assert.ok(run(label + "\n" + source).endsWith("\n" + source));
+  assert.equal(run(source, { ...rules, dashes: "pairs" }), source);
+  const asides = "The dog — a terrier — never barks.\nThe club — a local group — meets at example.org.";
+  assert.ok(run(label + "\n" + asides).endsWith(
+    "The dog (a terrier) never barks.\nThe club (a local group) meets at example.org."
+  ));
+});
+
 test("explicit contrasts keep both sides and preserve the direction", () => {
   for (const line of ["It’s a cache, not a backup.", "It's not a backup. It's a cache.",
     "This is not a backup, this is a cache.", "Speed, not accuracy.", "Quality, not quantity", "A cache, not a backup"]) {
