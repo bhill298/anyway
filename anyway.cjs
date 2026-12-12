@@ -13,7 +13,7 @@ Read a UTF-8 file or standard input. Print the result to standard output
 unless you specify a new file with -o. Input files are never overwritten.
 
   -o, --output FILE   Save a new file (useful for keeping line endings)
-  -c, --config FILE   Use rules exported from the Firefox options page
+  -c, --config FILE   Read rules from a JSON file
   -j, --jokes         Include funny replacements (off by default)
       --seed TEXT     Repeat the same choices with the same input and rules
   -h, --help          Show this message`;

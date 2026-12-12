@@ -16,14 +16,14 @@
     <button id="save" class="primary" disabled>Save changes</button>
   </header>
   <main>
-    <h1>What gets changed?</h1>
-    <p>Only the wording you turn on below. Edits stay in this browser. You can pause them on any site from the toolbar.</p>
+    <h1>Editing preferences</h1>
+    <p>Paste a passage below to preview your changes before saving.</p>
     <div class="controls">
       <label>Matching
         <select id="matching">
           <option value="guarded">Use each rule’s setting</option>
-          <option value="exact">No second cue needed</option>
-          <option value="strict">Always require a second cue</option>
+          <option value="exact">One match is enough</option>
+          <option value="strict">Require two different rules to match</option>
         </select>
       </label>
       <label>Em dashes
@@ -48,7 +48,7 @@
       <label><input id="citations" type="checkbox"> Clean up broken citation markers</label>
     </div>
     <section>
-      <div class="bar"><h2>Try it out</h2><button id="again" class="right">Another version</button></div>
+      <div class="bar"><h2>Preview</h2><button id="again" class="right">Another version</button></div>
       <div class="duo">
         <label>Original<textarea id="sample" rows="4" spellcheck="false">Why this matters
 The backup — the only one we had — was still on the old drive.
@@ -66,10 +66,10 @@ One honest caveat: We haven’t tested the restore yet.</textarea></label>
         <div id="fields">
           <div class="bar">
             <label><input id="enabled" type="checkbox"> Enabled</label>
-            <label><input id="needsCue" type="checkbox"> Require a second cue</label>
+            <label><input id="needsCue" type="checkbox"> Require another match</label>
             <button class="right small" id="remove">Remove</button>
           </div>
-          <p class="hint">A second cue means another enabled rule matches in the same article or file. Repeating this phrase doesn’t count.</p>
+          <p class="hint">With this checked, a different rule has to match in the same article. Repeating this phrase doesn’t count.</p>
           <label>Where to match<select id="kind"></select></label>
           <p id="kindHint" class="hint"></p>
           <label>Look for<textarea id="matches" rows="3" spellcheck="false"></textarea></label>
@@ -83,8 +83,8 @@ One honest caveat: We haven’t tested the restore yet.</textarea></label>
       </div>
     </section>
     <section>
-      <h2>Use the same rules elsewhere</h2>
-      <p>Export a copy for another browser or the text script. Your paused sites stay here. Imported rules take effect when you save.</p>
+      <h2>Import and export</h2>
+      <p>Exports leave out paused sites. You can review imported rules before saving.</p>
       <div class="bar">
         <button id="export">Export JSON</button><button id="import">Import JSON</button>
         <input id="file" type="file" accept=".json,application/json" hidden>

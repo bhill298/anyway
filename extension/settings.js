@@ -11,8 +11,7 @@ globalThis.AnywaySettings = (() => {
 
   const switches = ["matching", "dashes", "chance", "emoji", "citations"];
 
-  // Store only the fields the reader changed. A new bundled replacement
-  // still reaches someone who only adjusted the frequency of jokes.
+  // Saving a full snapshot would freeze untouched fields at their old defaults.
   async function save(config) {
     Anyway.validate(config);
     const base = await bundled();

@@ -16,10 +16,10 @@ async function update() {
   try {
     status = await browser.tabs.sendMessage(tabId, "status");
   } catch {
-    // Firefox's own pages and tabs open before installation may have no script.
+    // Internal pages and tabs opened before installation may have no script.
   }
   hostname = status?.hostname;
-  byId("domain").textContent = hostname || "Try reloading an ordinary web page. Firefox restricts some tabs.";
+  byId("domain").textContent = hostname || "Try reloading the page. Some tabs don’t allow extensions.";
   byId("site").disabled = !hostname;
   byId("site").checked = paused.includes(hostname);
   const n = status?.count;

@@ -187,7 +187,7 @@ test("treats user expressions as literal data and validates contrast slots", () 
   assert.throws(() => engine.validate(cfg), /both/);
 });
 
-test("Firefox overrides retain edits while picking up new bundled defaults", async () => {
+test("updates preserve custom fields and refresh the rest", async () => {
   let stored = {};
   const config = clone();
   function loadSettings() {
