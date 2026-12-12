@@ -1,8 +1,6 @@
 # Anyway
 
-I got tired of reading “Why this matters.” I still want to know why it matters, though.
-
-Anyway changes a few reliably annoying bits of English while leaving the rest of the article alone. Firefox, the text script and the writing skill all use [the same rules](extension/rules.json) and [the same JavaScript](extension/engine.js). Jokes are off by default. Some of them are pretty vulgar.
+Anyway swaps out stock phrases on web pages and in text files. “Why this matters” might become “So what?” Turn on jokes and you might get “I'm violently shitting myself rn” instead.
 
 | Original | One possible edit |
 | --- | --- |
@@ -11,21 +9,20 @@ Anyway changes a few reliably annoying bits of English while leaving the rest of
 | It’s a cache, not a backup. | It’s a cache. It isn’t a backup. |
 | It’s not just a calendar, it’s a database. | It’s both a calendar and a database. |
 | One honest caveat | One thing to keep in mind |
-| Why this matters (jokes on) | I'm violently shitting myself rn |
 
-The [first experiment](experiment.html) compares the original five candidates on real pages. The options page lets you try the current set on whatever text you want.
+## Browser extension
 
-## Firefox
+For a test run in Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, then select [extension/manifest.json](extension/manifest.json). Reload any tabs you already had open. A temporary install lasts until you restart the browser. For a copy that stays installed, see [Signing](#signing).
 
-For a temporary install, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick [extension/manifest.json](extension/manifest.json). Open a new web page or reload one you already have open. Firefox removes a temporary add-on when it restarts.
+Click the toolbar button to see how many edits Anyway made, pause it on the current site or turn it off everywhere. Open **Edit phrases and preview changes** to try a paragraph of your own. Jokes are off by default.
 
-Use the toolbar button to see the number of edits, pause one hostname, restore the originals everywhere, turn on jokes or open the rule editor. There’s a preview so you can try out replacements before saving. Site access is needed to read and change the text. The extension runs locally on ordinary HTTP and HTTPS pages. It doesn’t call an AI service or send your text anywhere.
+**Turn Anyway off before quoting someone.** Copying a passage can pick up the replacement text. Turning it off restores the original, even on pages you already have open.
 
-The page itself can see the edits, and selecting and copying text can copy the replacements. Turn Anyway off before quoting someone. It skips links, code blocks, forms, editable areas and marked-up quotations. It can miss text in custom layouts, frames or shadow DOM. Firefox also restricts add-ons on some pages.
+Anyway needs site access to change the text you see. It makes the edits locally, and scripts on the page can see them too. It skips links, code blocks, forms, editable areas and marked-up quotations. It can miss text in custom layouts, frames or shadow DOM.
 
 ## Text files
 
-Use Node.js 22 or later. No package install is needed. Run these from the repo root.
+Run these from the repo root with Node.js 22 or newer.
 
 ```sh
 node anyway.cjs draft.txt
@@ -34,37 +31,41 @@ node anyway.cjs --jokes draft.txt -o regrettable.txt
 node anyway.cjs --config anyway-rules.json --seed review draft.txt
 ```
 
-It reads UTF-8 and prints to standard output unless you use `-o`. Omit the input path to read from a pipe. An existing output file is never overwritten. Use `-o` to preserve the original line endings and any UTF-8 BOM regardless of your shell’s redirection settings.
+The script reads UTF-8 and prints the result to standard output. Leave off the input path to read from a pipe. Use `-o` to write a new file with the original line endings and any UTF-8 BOM intact. If the file already exists, the script stops.
 
-`--jokes` picks funny alternatives whenever available. Without it you get plain wording even if the Firefox file you exported has jokes turned on. A seed repeats the choices for a given input and configuration.
+Use `--jokes` for the funny replacements. Otherwise you’ll get plain wording, even if you exported the rules with jokes turned on. Set `--seed` to repeat the same choices for a given input and set of rules.
 
-The file is treated as a single article. Headings and opening phrases need to start a line. There are a few accommodations for Markdown, including ATX headings, fenced code and quoted lines. It’s meant for prose. Don’t run it over source code or rely on it to parse arbitrary markup.
+Each file counts as one article. Put headings and opening phrases at the start of a line. The script recognizes Markdown headings that start with `#` and skips fenced code and quoted lines. Stick to prose. It can still change text inside more complicated markup.
 
 ## Writing skill
 
-This checkout is also the skill. Point your agent at [SKILL.md](SKILL.md) or put the checkout in a skill directory named `anyway`. For Codex you can keep a single copy by linking the checkout into your skills folder. On Windows, run this in PowerShell from the repo root if the destination doesn’t already exist.
+Point your agent at [SKILL.md](SKILL.md). For Codex on Windows, you can link the checkout into your skills folder. From the repo root, run this in PowerShell if the destination doesn’t already exist.
 
 ```powershell
 New-Item -ItemType Junction -Path "$HOME\.agents\skills\anyway" -Target (Get-Location).Path
 ```
 
-Then try “Use $anyway to check the release notes you just wrote.” The skill runs the script on the draft and reviews the edits for meaning. It can drop a useless heading from its own draft where the browser would need to put something back in its place.
+Try “Use $anyway to check the release notes you just wrote.” The agent runs the script on its draft and checks the result in context. Sometimes it makes more sense to drop a heading altogether.
 
-## Change something once
+## Editing the rules
 
-Edit [extension/rules.json](extension/rules.json). Each rule has literal matches, ordinary replacements and an optional list of jokes. Keep the rule ID stable. If you copy a rule to make another, give it a different ID. Leave final punctuation off matches. Straight and curly apostrophes both work.
+If you like a rule but hate one of its replacements, find the phrase in the editor, delete that line and click **Save changes**. To try your edits on a file, click **Export JSON** and pass the file to `--config`. The export leaves out paused sites.
 
-The CLI and skill see the change on the next run. Reload the temporary add-on and refresh the page, or package an update for a signed copy. Firefox keeps your local overrides for fields you’ve changed. Other fields still get new defaults.
+The defaults live in [extension/rules.json](extension/rules.json). You can edit that file directly or replace it with an export. Keep existing rule IDs intact and give new rules their own IDs. Leave final punctuation off the phrases to match. Straight and curly apostrophes both work.
 
-You can also make edits in Firefox. Use **Export JSON** to get a file for `--config`, or replace the repo’s `extension/rules.json` with that file to make those settings the new defaults. Firefox doesn’t write to the checkout. Paused sites stay in the browser.
+After editing the file, reload the temporary add-on and refresh the page. For a signed copy, package an update. Your browser keeps any fields you’ve customized. The script reads the file each time it runs.
 
-- “Why this matters” works on its own. “Why it matters” and more common headings need a different enabled rule in the same article. A repeat doesn’t count. A closing line has to be the last block.
-- The default dash rule only turns short paired asides into parentheses in a piece that already qualified for an edit. Single dashes stay put.
-- Technical rules look for nearby software terms. The contrast rules handle short fragments and a few forms of “it is,” “this is” and “that is.” They leave many longer or ambiguous sentences alone. They can still get the grammar wrong.
-- The four contrast patterns use `{x}` and `{y}` for the two parts, `{s}` for the opening such as “It’s” and `{p}` for the pronoun. Change the templates in the rule file. Change recognition in `contrast()` in [engine.js](extension/engine.js).
-- Cleaning up a citation marker keeps its numbers. It can’t recover a missing source.
+### When a phrase matches
 
-## Test and package
+“Why this matters” can match on its own. “Why it matters” needs another rule to match in the same article. Ten copies of the same heading still count as one rule. The [20-page experiment](experiment.html) compares what happened when “Why this matters” also needed a second match.
+
+By default, a short aside between em dashes gets parentheses only if something else in the article matched. A single dash stays put. The citation cleanup keeps the reference numbers, though it can’t recover a missing source.
+
+Some rules look at the surrounding words. For instance, “an escape hatch” near a mention of an API might become “a fallback.” The same phrase in a story about a submarine should stay put.
+
+For contrasts, `{x}` and `{y}` stand for the two parts of the sentence. In “It’s a cache, not a backup,” `{s}` is “It’s” and `{p}` is “It.” The patterns work best on short phrases and can get the grammar wrong. To change which sentences qualify, see `contrast()` in [engine.js](extension/engine.js).
+
+## Tests and packaging
 
 ```sh
 node --test
@@ -72,12 +73,8 @@ npx --yes web-ext@10.10.0 lint --source-dir extension --warnings-as-errors
 npx --yes web-ext@10.10.0 build --source-dir extension --artifacts-dir dist --overwrite-dest
 ```
 
-Only the last two commands need Mozilla’s development tool. The ZIP contains the readable files from `extension/` with the manifest at the top level. There’s no compilation step. To test the browser behavior locally, load the temporary add-on, run `node demo.cjs` and open the address it prints.
+To try the add-on on a local page, run `node demo.cjs` and open the address it prints. The page includes an editable paragraph and a button that adds a heading after the page loads.
 
 ## Signing
 
-The ZIP is unsigned. For a persistent personal install, submit just the extension ZIP through the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/) and choose self-distribution (unlisted). Install the signed XPI Mozilla returns. Increment the version in the manifest for the next upload and keep the same add-on ID.
-
-The description mentions that Anyway changes page text and that optional jokes include profanity. The manifest targets Firefox 142 and newer and declares no data collection. Mozilla can review unlisted submissions. See [signing and distribution](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/), [add-on policies](https://extensionworkshop.com/documentation/publish/add-on-policies/) and [data declarations](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/).
-
-For reviewers, try a page with a heading that says “Why this matters” and a paragraph that says “It’s a cache, not a backup.” The toolbar should report two edits. Turning the extension off should restore both originals. No account is required.
+The build command writes an unsigned ZIP to `dist/`. For a personal install, upload that ZIP to the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/) and choose [self-distribution](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/) to keep it unlisted. Install the signed XPI when it’s available. For updates, bump the version in the manifest and keep the add-on ID.

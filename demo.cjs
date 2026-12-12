@@ -11,5 +11,5 @@ const server = createServer((request, response) => {
   response.end(demo);
 });
 server.listen(0, "127.0.0.1", () => {
-  console.log("Open http://127.0.0.1:" + server.address().port + "/ in Firefox. Press Ctrl+C here to stop.");
+  console.log("Open http://127.0.0.1:" + server.address().port + "/ in the browser with Anyway installed. Press Ctrl+C here to stop.");
 });

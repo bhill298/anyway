@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anyway / First pass on 20 pages</title>
+<title>Anyway / Five phrases on 20 pages</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f9f7ef; color:#282723; font:16px/1.5 system-ui,sans-serif }
@@ -37,28 +37,28 @@ footer { border-top:2px solid; margin-top:32px; padding-top:16px; font-size:14px
 </style>
 <main>
 <header><b>Anyway / Field notes</b> 12 Dec 2026</header>
-<h1>So what did it change?</h1>
-<p><b>This is the original experiment.</b> The finished extension leaves “Let’s dive in” alone and changes “Why this matters” even on its own. It also handles contrasts and several other phrases. To try the current rules, use the preview in the extension’s settings.</p>
-<p>I tried five phrases on a dozen pages where I’d seen at least one of them. Then I tried the same rules on seven older pieces and a page of JavaScript documentation. Two of the older ones had the exact heading I was looking for.</p>
+<h1>Five phrases on 20 pages</h1>
+<p>Two Mozilla posts used “Why this matters” as a heading, one in 2017 and the other in 2020. Neither post contained any of the other four phrases in this sample.</p>
+<p>Try unchecking the box to see which extra passages change when one phrase is enough. The highlighted text shows sample edits. For a preview with your own rules, open the extension’s settings.</p>
 <nav aria-label="Compare wording">
 <button aria-pressed="false">Original</button><button aria-pressed="true">Plain</button><button aria-pressed="false">Jokes</button>
-<label><input type="checkbox" checked> Require another cue for common phrases</label>
+<label><input type="checkbox" checked> Require a second phrase for common labels</label>
 </nav>
 <p class="count" aria-live="polite"></p>
 <div id="examples"></div>
-<h2>What changed in the final test?</h2>
-<p>I ran the finished add-on in Firefox on local copies of the extracted text. It changed 20 blocks of text across 10 of the 12 selected pages. Both older Mozilla headings changed as requested. The other five older works and MDN came through unchanged.</p>
-<h2>How often did the first five rules fire?</h2>
-<p>“Exact” counts full labels or opening phrases. “Guarded” also requires a different phrase in the same piece for <i>Why this matters</i> and <i>Let’s dive in</i>. That skips four matches in the first group along with both Mozilla headings.</p>
-<p>“Dashes” counts individual em dashes. “Pairs” counts short asides between two dashes in the same block. “Kept” counts the pairs on pages with at least one guarded phrase match. That last check saves Alice three very strange edits.</p>
+<h2>Matches by page</h2>
+<p>“Exact” counts complete labels and opening phrases. In the “Guarded” column, <i>Why this matters</i> and <i>Let’s dive in</i> only count if another phrase also appears on the page. That drops four matches from the first group and both older Mozilla headings.</p>
+<p>“Dashes” counts individual em dashes. “Pairs” counts short asides between two dashes in the same block. “Kept” counts only the pairs on pages with a guarded match. That last check saves Alice three very strange edits.</p>
 <div class="table"><table>
 <thead><tr><th>Page</th><th>Words</th><th>Exact</th><th>Guarded</th><th>Dashes</th><th>Pairs</th><th>Kept</th></tr></thead>
 <tbody></tbody></table></div>
+<h2>Same pages, default settings</h2>
+<p>Anyway 1.0 leaves “Let’s dive in” alone and changes “Why this matters” on its own. On local copies of the extracted text, it edited 20 blocks across 10 of the 12 selected pages. It also changed the two older Mozilla headings. The other five older works and the MDN page stayed as written.</p>
 <footer>
 <small>About the sample</small>
-<p>These are the first experiment’s counts, using headings, paragraphs and list items from downloaded HTML. I skipped code blocks, navigation, forms and block quotes. The word counts are approximate. The examples show short excerpts, with sample replacements highlighted. The jokes tab deliberately shows a joke every time one is available.</p>
-<p>I chose pages for their wording, so this can’t tell us how often the rules would fire on the web in general or who wrote any of it. The two older Mozilla articles were specifically picked to see if the heading would cause trouble.</p>
-<p>Phrase ideas came from the <a href="https://programasweights.com/claudish/dictionary">Claudish dictionary</a>, <a href="https://github.com/shitijkarsolia/llm-smells/blob/main/SKILL.md">llm-smells</a> and <a href="https://promptplay.io/guides/ai-slop-words-list-by-model">PromptPlay</a>. I left single words alone. I’d want “load-bearing” to survive an article about a wall.</p>
+<p>The first 12 pages each contain at least one of the five phrases. The older works include two posts chosen for that exact heading. This sample can’t tell you how often you’ll see edits on other sites or who wrote a particular passage.</p>
+<p>Counts cover headings, paragraphs and list items. They exclude code blocks, navigation, forms and block quotes. Word counts are approximate.</p>
+<p>Further reading includes the <a href="https://programasweights.com/claudish/dictionary">Claudish dictionary</a>, <a href="https://github.com/shitijkarsolia/llm-smells/blob/main/SKILL.md">llm-smells</a> and <a href="https://promptplay.io/guides/ai-slop-words-list-by-model">PromptPlay’s list of common phrases</a>.</p>
 </footer>
 </main>
 <script>

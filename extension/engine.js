@@ -1,6 +1,5 @@
 "use strict";
 
-// The browser and CLI use the same source. Rules contain literal strings only.
 globalThis.Anyway = (() => {
   const kinds = ["label", "line", "opener", "closing", "prefix", "technical", "inline", "positive", "reverse", "both", "fragment"];
   const matching = ["guarded", "exact", "strict"];
@@ -287,8 +286,7 @@ globalThis.Anyway = (() => {
     return { start: m.index, end: m.index + m[0].length, value: only ? " - " : " (" + m[1] + ") " };
   }
 
-  // Keep edits as string offsets. Firefox can apply them without replacing
-  // the surrounding markup, and the CLI can splice the same offsets.
+  // Keep offsets relative to the original text so edits can span inline markup.
   function create(config, { chance = config.chance, seed } = {}) {
     validate(config);
     const match = compile(config);
