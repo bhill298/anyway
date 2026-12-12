@@ -33,13 +33,17 @@ td, th { border-bottom:1px solid #d7d4c7; text-align:right; padding:9px 6px }
 td:first-child, th:first-child, th[colspan] { text-align:left }
 th[colspan] { background:#e5eadf; padding-left:9px }
 footer { border-top:2px solid; margin-top:32px; padding-top:16px; font-size:14px }
-@media(max-width:650px) {main{padding-top:18px}section{grid-template-columns:1fr;gap:4px}label{margin:5px 0}blockquote{font-size:21px}header{font-size:11px}}
+@media(max-width:650px) {
+  main{padding-top:18px}section{grid-template-columns:1fr;gap:4px}label{margin:5px 0}
+  blockquote{font-size:21px}header{font-size:11px}
+  td,th { padding-inline:3px }
+  thead th { font-size:11px; letter-spacing:normal; text-transform:none }
+}
 </style>
 <main>
 <header><b>Anyway / Field notes</b> 12 Dec 2026</header>
 <h1>Five phrases on 20 pages</h1>
 <p>Two Mozilla posts used “Why this matters” as a heading, one in 2017 and the other in 2020. Neither post contained any of the other four phrases in this sample.</p>
-<p>Try unchecking the box to see which extra passages change when one phrase is enough. The highlighted text shows sample edits. For a preview with your own rules, open the extension’s settings.</p>
 <nav aria-label="Compare wording">
 <button aria-pressed="false">Original</button><button aria-pressed="true">Plain</button><button aria-pressed="false">Jokes</button>
 <label><input type="checkbox" checked> Require a second phrase for common labels</label>
@@ -47,10 +51,10 @@ footer { border-top:2px solid; margin-top:32px; padding-top:16px; font-size:14px
 <p class="count" aria-live="polite"></p>
 <div id="examples"></div>
 <h2>Matches by page</h2>
-<p>“Exact” counts complete labels and opening phrases. In the “Guarded” column, <i>Why this matters</i> and <i>Let’s dive in</i> only count if another phrase also appears on the page. That drops four matches from the first group and both older Mozilla headings.</p>
-<p>“Dashes” counts individual em dashes. “Pairs” counts short asides between two dashes in the same block. “Kept” counts only the pairs on pages with a guarded match. That last check saves Alice three very strange edits.</p>
+<p>Requiring a second phrase for <i>Why this matters</i> and <i>Let’s dive in</i> cut the matches on the first 12 pages from 13 to 9. Neither of the older Mozilla headings matched under that rule.</p>
+<p>Only short asides between two em dashes qualified for parentheses. Limiting those changes to pages that passed the stricter test spared Alice three very strange edits.</p>
 <div class="table"><table>
-<thead><tr><th>Page</th><th>Words</th><th>Exact</th><th>Guarded</th><th>Dashes</th><th>Pairs</th><th>Kept</th></tr></thead>
+<thead><tr><th scope="col">Page</th><th scope="col">Words</th><th scope="col">Exact matches</th><th scope="col">Stricter matches</th><th scope="col">Em dashes</th><th scope="col">Short asides</th><th scope="col">Asides changed</th></tr></thead>
 <tbody></tbody></table></div>
 <h2>Same pages, default settings</h2>
 <p>Anyway 1.0 leaves “Let’s dive in” alone and changes “Why this matters” on its own. On local copies of the extracted text, it edited 20 blocks across 10 of the 12 selected pages. It also changed the two older Mozilla headings. The other five older works and the MDN page stayed as written.</p>

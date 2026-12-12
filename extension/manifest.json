@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Anyway",
-  "description": "Rephrases stock wording as you read web pages. Optional jokes can include profanity. All edits stay in your browser.",
+  "description": "Replaces stock phrases on web pages. Optional jokes can include profanity.",
   "version": "1.0.0",
   "browser_specific_settings": {
     "gecko": {

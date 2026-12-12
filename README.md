@@ -1,6 +1,6 @@
 # Anyway
 
-Anyway swaps out stock phrases on web pages and in text files. “Why this matters” might become “So what?” Turn on jokes and you might get “I'm violently shitting myself rn” instead.
+Anyway swaps out stock phrases on web pages and in text files. Turn on jokes and “Why this matters” might become “I'm violently shitting myself rn” instead.
 
 | Original | One possible edit |
 | --- | --- |

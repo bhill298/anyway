@@ -7,13 +7,13 @@ let seed = 1;
 let dirty = false;
 const lists = ["matches", "plain", "jokes"];
 const kinds = {
-  label: ["Label", "A whole heading or line, or a paragraph starting with the label followed by a colon."],
-  line: ["Whole line", "Only a complete heading or line."],
-  opener: ["Opening sentence", "A complete first sentence, label, or standalone line."],
-  prefix: ["Opening words", "The first words of a paragraph. Whatever comes next stays in place."],
-  inline: ["Within a sentence", "Match whole words anywhere in prose outside quotes."],
-  technical: ["Software context", "Match within a sentence only near software terms, skipping likely literal uses."],
-  closing: ["Closing line", "A standalone line at the end of an article or file."]
+  label: ["Heading or label", "Also matches the start of a paragraph if the phrase ends with a colon."],
+  line: ["Whole heading or line", ""],
+  opener: ["Opening sentence", "Includes standalone lines and labels."],
+  prefix: ["First words of a paragraph", ""],
+  inline: ["Whole words outside quotations", ""],
+  technical: ["Near software terms", ""],
+  closing: ["Final line of an article or file", ""]
 };
 for (const [type, [name]] of Object.entries(kinds)) $("kind").add(new Option(name, type));
 const patterns = {
@@ -81,7 +81,8 @@ function fields() {
   }
   $("kind").disabled = Boolean(shape);
   $("matches").readOnly = Boolean(shape);
-  $("matches").parentElement.nextElementSibling.hidden = Boolean(shape);
+  $("matchHint").hidden = Boolean(shape);
+  $("matches").setAttribute("aria-describedby", shape ? "kindHint" : "matchHint");
   $("remove").disabled = Boolean(shape);
   $("matches").rows = shape ? 1 : 3;
   $("kind").value = rule.kind;
@@ -140,7 +141,7 @@ $("add").onclick = () => {
   update();
 };
 $("remove").onclick = () => {
-  if (!confirm("Remove this rule? You can close without saving to undo changes.")) return;
+  if (!confirm("Remove this rule?")) return;
   config.rules.splice(current, 1);
   current = Math.max(0, Math.min(current, config.rules.length - 1));
   fields();
@@ -156,7 +157,7 @@ $("save").onclick = async () => {
   } catch (e) { status(e.message, true); }
 };
 $("reset").onclick = async () => {
-  if (confirm("Replace your draft with the bundled defaults? Save to apply them.")) {
+  if (confirm("Restore the default rules and settings? This will discard unsaved edits.")) {
     show(await AnywaySettings.bundled());
     update();
   }

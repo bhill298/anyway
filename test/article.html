@@ -5,8 +5,8 @@
 <title>Anyway / Browser test</title>
 <style>
 body { background:#faf8f1; color:#242923; max-width:700px; margin:auto; padding:6vw; font:20px/1.5 Georgia,serif }
-header,aside,button,footer { font:15px/1.5 system-ui,sans-serif }
-header,footer { padding:15px 0; border-block:1px solid #244d40 }
+header,aside,button { font:15px/1.5 system-ui,sans-serif }
+header { padding:15px 0; border-block:1px solid #244d40 }
 h1 { font-size:clamp(32px,6vw,52px); letter-spacing:-.04em; line-height:1.12 }
 h2 { font-size:25px }
 button { color:white; background:#244d40; border:0; padding:10px 16px; border-radius:6px; cursor:pointer }
@@ -23,8 +23,8 @@ aside { margin:2em 0; padding:18px; background:#e3ede5 }
 </article>
 <button id="append">Add another heading</button>
 <aside>
-  <b>With the default rules, look for six edits.</b>
-  <p>The heading, both contrasts, the paired dashes, the caveat and the citation should change. Add another heading to test the page after it loads. Turn Anyway off in the toolbar to see the originals.</p>
+  <b>Expected edits with the default rules</b>
+  <p>Six to start, then one per extra heading. The second article should stay unchanged, including the editable last line.</p>
 </aside>
 <article>
   <h2>The fix</h2>
@@ -35,7 +35,6 @@ aside { margin:2em 0; padding:18px; background:#e3ede5 }
   <blockquote><p>Speed, not reliability.</p></blockquote>
   <p contenteditable="true">Why this matters</p>
 </article>
-<footer>The second article should read the same with Anyway on or off. Try typing in the last line.</footer>
 <script>
 document.getElementById("append").onclick = () => {
   const heading = document.createElement("h2");

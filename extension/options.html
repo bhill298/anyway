@@ -16,8 +16,7 @@
     <button id="save" class="primary" disabled>Save changes</button>
   </header>
   <main>
-    <h1>Editing preferences</h1>
-    <p>Paste a passage below to preview your changes before saving.</p>
+    <h1>Preferences</h1>
     <div class="controls">
       <label>Matching
         <select id="matching">
@@ -66,25 +65,24 @@ One honest caveat: We haven’t tested the restore yet.</textarea></label>
         <div id="fields">
           <div class="bar">
             <label><input id="enabled" type="checkbox"> Enabled</label>
-            <label><input id="needsCue" type="checkbox"> Require another match</label>
+            <label><input id="needsCue" type="checkbox"> Require a different rule to match in this article</label>
             <button class="right small" id="remove">Remove</button>
           </div>
-          <p class="hint">With this checked, a different rule has to match in the same article. Repeating this phrase doesn’t count.</p>
-          <label>Where to match<select id="kind"></select></label>
+          <label>Where to match<select id="kind" aria-describedby="kindHint"></select></label>
           <p id="kindHint" class="hint"></p>
-          <label>Look for<textarea id="matches" rows="3" spellcheck="false"></textarea></label>
-          <p class="hint">One per line. Leave off final punctuation in the match. Straight and curly apostrophes both work.</p>
+          <label>Look for<textarea id="matches" rows="3" spellcheck="false" aria-describedby="matchHint"></textarea></label>
+          <p class="hint" id="matchHint">One phrase per line, without final punctuation.</p>
           <div class="duo">
-            <label>Plain replacements<textarea id="plain" rows="6"></textarea></label>
-            <label>Jokes <span class="hint">(optional)</span><textarea id="jokes" rows="6"></textarea></label>
+            <label>Plain replacements<textarea id="plain" rows="6" aria-describedby="replacementHint"></textarea></label>
+            <label>Jokes <span class="hint">(optional)</span><textarea id="jokes" rows="6" aria-describedby="replacementHint"></textarea></label>
           </div>
-          <p class="hint">One replacement per line. If you leave jokes blank, this rule always uses plain wording.</p>
+          <p class="hint" id="replacementHint">One replacement per line.</p>
         </div>
       </div>
     </section>
     <section>
       <h2>Import and export</h2>
-      <p>Exports leave out paused sites. You can review imported rules before saving.</p>
+      <p>Paused sites stay out of the export. Imports take effect when you save.</p>
       <div class="bar">
         <button id="export">Export JSON</button><button id="import">Import JSON</button>
         <input id="file" type="file" accept=".json,application/json" hidden>
