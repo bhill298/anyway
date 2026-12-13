@@ -46,8 +46,9 @@ footer { border-top:2px solid; margin-top:32px; padding-top:16px; font-size:14px
 <p>Two Mozilla posts used “Why this matters” as a heading, one in 2017 and the other in 2020. Neither post contained any of the other four phrases in this sample.</p>
 <nav aria-label="Compare wording">
 <button aria-pressed="false">Original</button><button aria-pressed="true">Plain</button><button aria-pressed="false">Jokes</button>
-<label><input type="checkbox" checked> Require a second phrase for common labels</label>
+<label><input type="checkbox" aria-describedby="aside-rule" checked> Require a second phrase for common labels</label>
 </nav>
+<p id="aside-rule">With this box checked, only pages that pass the stricter test get parentheses around short asides.</p>
 <p class="count" aria-live="polite"></p>
 <div id="examples"></div>
 <h2>Matches by page</h2>
