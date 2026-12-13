@@ -35,7 +35,11 @@ globalThis.Anyway = (() => {
       }
       for (const key of ["matches", "plain", "jokes"]) {
         const list = rule[key];
-        if (!Array.isArray(list) || (!list.length && key !== "jokes")) problem("Missing " + key + ".");
+        if (!Array.isArray(list) || (!list.length && key !== "jokes")) {
+          if (key === "matches") problem("Enter at least one phrase to match.");
+          if (key === "plain") problem("Add at least one plain replacement.");
+          problem("Missing jokes.");
+        }
         const unique = new Set();
         for (const entry of list) {
           if (typeof entry !== "string" || !entry.trim() || /[\r\n\0]/u.test(entry)) {

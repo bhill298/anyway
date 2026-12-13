@@ -7,7 +7,7 @@ let seed = 1;
 let dirty = false;
 const lists = ["matches", "plain", "jokes"];
 const kinds = {
-  label: ["Heading or label", "Also matches the start of a paragraph if the phrase ends with a colon."],
+  label: ["Heading or label", "For example, enter ‘Note’ to match ‘Note:’ at the start of a paragraph."],
   line: ["Whole heading or line", ""],
   opener: ["Opening sentence", "Includes standalone lines and labels."],
   prefix: ["First words of a paragraph", ""],
