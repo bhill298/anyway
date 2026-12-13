@@ -47,7 +47,10 @@ byId("chance").onchange = async e => {
   await AnywaySettings.save(config);
   setTimeout(update, 120);
 };
-byId("edit").onclick = () => browser.runtime.openOptionsPage();
+byId("edit").onclick = async () => {
+  await browser.runtime.openOptionsPage();
+  window.close();
+};
 
 browser.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
   tabId = tab.id;
